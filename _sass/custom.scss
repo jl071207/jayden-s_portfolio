@@ -28,6 +28,14 @@ $menu-icon: '%231a1a19';
 } @else if $color_scheme == 'desert' {
   $bg: #faf6ef;  $surface: #ffffff;  $ink: #22190f;
   $muted: #736354;  $line: #e8ded0;  $accent: #8a4b2a;
+} @else if $color_scheme == 'racing-green' {
+  $bg: #f7f7f0;
+  $surface: #ffffff;
+  $ink: #12372a;
+  $muted: #52695c;
+  $line: #d4dfd5;
+  $accent: #286447;
+  $menu-icon: '%2312372a';
 }
 
 // Spacing. Everything on the page is spaced with one of these six values, which
