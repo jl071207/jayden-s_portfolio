@@ -194,7 +194,7 @@ $$
 
 This means around 39.59% of the refrigerant entering the evaporator is vapor by mass, while the remaining 60.41% is liquid.
 
-### B.4 $\rightarrow$ State $2_s$: Isentropic Compressor Outlet Enthalpy
+### B.4 $\rightarrow$ State $h_s$: Isentropic Compressor Outlet Enthalpy
 
 Before calculating the compressor outlet enthalpy, let's find the theoretical discharge enthalpy $s_{2s}$, which assumes isentropic compression. Because entropy remains constant during an isentropic process:
 
@@ -422,7 +422,7 @@ Thus, the compressor displacement must increase by about 14.62% to keep up with 
 
 ### D.4 $\rightarrow$ Compressor Power
 
-Even though the R-1234yf system operates at a lower pressure ratio and requires less compressional work, it consumes more power due to the increased mass flow rate. This means that R-1234yf is impractical from an engineering standpoint, because it would increase fuel consumption or reduce the driving range of an EV while using AC. We can see this in the percentage change in compressor power:
+Even though the R-1234yf system operates at a lower pressure ratio and requires less compressional work, it consumes more power due to the increased mass flow rate. This means that R-1234yf is less efficient from an engineering standpoint, because it would increase fuel consumption or reduce the driving range of an EV while using AC. We can see this in the percentage change in compressor power:
 
 $$
 \%\Delta\dot{W}_c = \frac{1.978-1.79}{1.79}\times100 = \boxed{+10.50\%}
@@ -470,7 +470,7 @@ Finally, the condenser needs to handle around 2.27% more heat rejection, so we w
 
 ## Conclusion
 
-This evaluation tells us that maintaining cooling capacity and operating temperatures does not mean the same thing as identical refrigeration system performance. Instead, we need to think about the thermodynamic properties and individual system performance metrics. In the specified conditions, R-1234yf has a lower refrigeration effect and thus a lower COP than R-134a, which means that the system needs a 33.65% increase in refrigerant mass flow rate, a 14.62% increase in compressor displacement, and a 10.5% increase in compressor power. To accommodate these increases, we might need to modify the compressor, the expansion valve, and the condenser instead of simply switching out the refrigerant. Despite all of this, R-1234yf remains a viable candidate for AC refrigerant because we need to think about more than just COP. Although R-134a is more efficient, R-1234yf has it beat in terms of environmental impact & meeting regulatory standards, as well as safety, because R-1234yf is less flammable. 
+This evaluation tells us that maintaining cooling capacity and operating temperatures does not mean the same thing as identical refrigeration system performance. Instead, we need to think about the thermodynamic properties and individual system performance metrics. In the specified conditions, R-1234yf has a lower refrigeration effect and thus a lower COP than R-134a, which means that the system needs a 33.65% increase in refrigerant mass flow rate, a 14.62% increase in compressor displacement, and a 10.5% increase in compressor power. To accommodate these increases, we might need to modify the compressor, the expansion valve, and the condenser instead of simply switching out the refrigerant. Despite all of this, R-1234yf remains a viable candidate for AC refrigerant because we need to think about more than just COP. Although R-134a is more efficient, R-1234yf has it beat in terms of environmental impact and meeting regulatory standards. 
 
 Also note that this analysis does not take all factors into account. Actual automotive systems don't have fixed saturation temps, constant compressor efficiency, or zero superheat and subcooling, so we would need to analyze this even more to figure out how it would perform under varying conditions. 
 
