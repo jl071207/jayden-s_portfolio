@@ -12,7 +12,7 @@ featured: true
 
 ## Project Overview
 
-One of the most important parts of a car's comfort package is the AC system, which pulls heat from the cabin and transfers it to the outside environment. Historically, R-134a has been used as the main refrigerant in vehicles everywhere, but due to its high global warming potential, or GWP, manufacturers have begun looking at an alternative refrigerant: R-1234yf, which, according ot the US EPA, has a 99.72% lower GWP when compared to R-134a. However, that doesn't mean that we can immediately replace R-134a in vehicles. R-1234yf has different thermodynamic properties when compared to R-134a, so we first need to verify its effects on performance and how components in the automotive AC system might need to change to accommodate it. 
+One of the most important parts of a car's comfort package is the AC system, which pulls heat from the cabin and transfers it to the outside environment. Historically, R-134a has been used as the main refrigerant in vehicles everywhere, but due to its high global warming potential, or GWP, manufacturers have begun looking at an alternative refrigerant: R-1234yf, which, according to the US EPA, has a 99.72% lower GWP when compared to R-134a. However, that doesn't mean that we can immediately replace R-134a in vehicles. R-1234yf has different thermodynamic properties when compared to R-134a, so we first need to verify its effects on performance and how components in the automotive AC system might need to change to accommodate it. 
 
 Thus, the goal of this project is to evaluate the conversion from R-134a to R-1234yf in an automotive AC system while maintaining constant cooling capacity and operating temperatures. We will do this by comparing operating pressures, refrigeration effects, mass flow rate, compressor power, coefficient of performance, and heat rejection requirements for both R-134a and R-1234yf.
 
@@ -268,6 +268,16 @@ h_2 = 366.52 + \frac{388.5875-366.52}{0.75} = \boxed{395.94\ \text{kJ/kg}}
 $$
 
 From the sat-temp tables, the saturated vapor enthalpy at condenser pressure ($50^\circ\text{C}$) is 391.98 kJ/kg, so $h_2 > h_g$. Therefore, unlike the ideal state, the actual compressor outlet state is a superheated vapor. The extra enthalpy is due to the extra work required by the non-ideal compressor. 
+
+### B.6 — Thermodynamic State Summary
+
+| State | Pressure (bar abs.) | Temperature (°C) | Phase | h (kJ/kg) | s (kJ/kg·K) | v (m³/kg) | Quality |
+|---|---:|---:|---|---:|---:|---:|---:|
+| 1 | 3.731 | 5 | Saturated vapor | 366.52 | 1.5987 | 0.048235 | 1 |
+| 2s | 13.023 | 50 | Saturated mixture | 388.59 | 1.5987 | — | 0.9722 |
+| 2 | 13.023 | >50 | Superheated vapor | 395.94 | — | — | — |
+| 3 | 13.023 | 50 | Saturated liquid | 269.85 | — | — | 0 |
+| 4 | 3.731 | 5 | Saturated mixture | 269.85 | — | — | 0.3959 |
 
 ## Part C: System Performance
 

@@ -541,3 +541,42 @@ img.project-hero {
   margin-bottom: 1rem;
   padding: 0;
 }
+
+
+/* Responsive two-column project layout */
+
+.two-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+  margin: 1.5rem 0;
+}
+
+.two-column > div {
+  min-width: 0;
+}
+
+.two-column > div > :first-child {
+  margin-top: 0;
+}
+
+.two-column img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.two-column mjx-container {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Return to one column on smaller screens */
+
+@media (max-width: 800px) {
+  .two-column {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
