@@ -509,3 +509,35 @@ main {
     animation: none !important;
   }
 }
+
+table {
+  width: 100%;
+  table-layout: auto;
+}
+
+th, td {
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+th:nth-child(1),
+td:nth-child(1),
+th:nth-child(2),
+td:nth-child(2) {
+  white-space: nowrap;
+  padding-right: 20px;
+}
+
+.project-hero img,
+img.project-hero {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+.project-hero {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  padding: 0;
+}

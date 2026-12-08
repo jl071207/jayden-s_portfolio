@@ -1,20 +1,72 @@
 ---
+layout: project
 title: "Automotive Air-Conditioning Refrigerant Conversion"
 description: "Thermodynamic analysis and performance evaluation of an R-134a to R-1234yf refrigerant conversion."
 technologies: [Thermodynamics, Automotive Engineering, System Analysis]
+image: /assets/images/refrigeration-cover.jpg
+imagealt: "Automotive air-conditioning system"
 featured: true
-layout: project
 ---
+
+*Cover image credit: [O'Reilly Auto Parts](https://www.oreillyauto.com/how-to-hub/how-do-vehicle-ac-systems-work).*
 
 ## Project Overview
 
-### Background and Objective
+One of the most important parts of a car's comfort package is the AC system, which pulls heat from the cabin and transfers it to the outside environment. Historically, R-134a has been used as the main refrigerant in vehicles everywhere, but due to its high global warming potential, or GWP, manufacturers have begun looking at an alternative refrigerant: R-1234yf, which, according ot the US EPA, has a 99.72% lower GWP when compared to R-134a. However, that doesn't mean that we can immediately replace R-134a in vehicles. R-1234yf has different thermodynamic properties when compared to R-134a, so we first need to verify its effects on performance and how components in the automotive AC system might need to change to accommodate it. 
+
+Thus, the goal of this project is to evaluate the conversion from R-134a to R-1234yf in an automotive AC system while maintaining constant cooling capacity and operating temperatures. We will do this by comparing operating pressures, refrigeration effects, mass flow rate, compressor power, coefficient of performance, and heat rejection requirements for both R-134a and R-1234yf.
 
 ## System Description
 
 ### Vapor-Compression Refrigeration Cycle
 
+The automotive AC system uses a vapor-compression refrigeration cycle, which consists of a compressor, condenser, expansion valve, and evaporator. The compressor provides the work used to transfer the thermal energy from the passenger cabin to the surroundings. The refrigerant circulates through these components using the following sequence:
+
+| Process | Component | Description |
+|---|---|---|
+| 1 → 2 | Compressor | Work compresses refrigerant, increasing pressure, temperature, and enthalpy |
+| 2 → 3 | Condenser | Refrigerant rejects heat to surroundings at constant pressure and condenses into a saturated liquid |
+| 3 → 4 | Expansion valve | Refrigerant undergoes isenthalpic throttling, reducing pressure and temperature and producing a liquid-vapor mixture |
+| 4 → 1 | Evaporator | Refrigerant absorbs heat from passenger cabin at constant pressure, returning to a saturated vapor |
+
+Here is an image of the cycle for better understanding:
+
+![Vapor-compression refrigeration cycle]({{ '/assets/images/refrigeration-cycle.png' | relative_url }})
+
+*Figure 1. Schematic of the automotive vapor-compression refrigeration cycle.*
+
 ### Design Requirements and Assumptions
+
+Both refrigeration cycles will be subject to the same requirements and assumptions to simplify the analysis and to isolate the effects of the refrigerants themselves. Below are the requirements and assumptions we will be using:
+
+| Design Parameter | Specified Value |
+|---|---:|
+| Evaporator cooling capacity, $\dot{Q}_e$ | 6.50 kW |
+| Evaporator saturation temperature, $T_e$ | 5°C |
+| Condenser saturation temperature, $T_c$ | 50°C |
+| Compressor isentropic efficiency, $\eta_c$ | 75% |
+| Compressor inlet superheat | 0 K |
+| Condenser outlet subcooling | 0 K |
+| Expansion valve process | Isenthalpic |
+
+- Steady state
+- Negligible pressure losses
+- Refrigerant enters the compressor as saturated vapor
+- The refrigerant exits the condenser as saturated liquid
+- Negligible heat transfer across the compressor and expansion valve 
+- Expansion valve enthalpy is constant
+- Ignore changes in KE and PE
+- Compressor rotational speed and volumetric efficiency are constant
+
+Because of these assumptions, we can use the following relationships to help us compare the two refrigerants.
+
+$$
+P_1 = P_4 = P_e
+$$
+
+$$
+P_2 = P_3 = P_{2s} = P_c
+$$
 
 ## Part A: Operating Pressures
 
@@ -384,6 +436,54 @@ $$
 \%\Delta COP_R = \frac{3.286-3.63}{3.63}\times100 = \boxed{-9.48\%}
 $$
 
+### D.6 $\rightarrow$ Condenser Heat Rejection
+
+R-1234yf has greater condenser heat rejection because R-1234yf requires more compressor power than R-134a, despite the fact that both systems provide the same cooling capacity. The percentage change in condenser heat rejection is:
+
+$$
+\%\Delta\dot{Q}_c = \frac{8.478-8.29}{8.29}\times100 = \boxed{+2.27\%}
+$$
+
+This means that the existing condenser needs to be re-checked, since we aren't sure that it can accommodate the increased heat rejection and still maintain $50^\circ\text{C}$. Changes may need to be made to the condenser airflow or heat-transfer surface area.
+
+### D.7 $\rightarrow$ Operating Pressure Changes
+
+Remember Part A? Converting to R-1234yf increases the evaporator pressure by 2.89% and decreases the condenser pressure by 1.26%, so the compressor pressure ratio decreases by around 4.09%. Below are the calculations for the pressure difference across the expansion valve for each refrigerant:
+
+$$
+\Delta P_{\text{R134a}}=13.189-3.626 = \boxed{9.563\ \text{bar}}
+$$
+
+$$
+\Delta P_{\text{1234yf}}=13.023-3.73075 = \boxed{9.29225\ \text{bar}}
+$$
+
+### D.8 $\rightarrow$ Required Component Modifications
+
+Given all of this information, there are a few changes we need to make to the components of the system. 
+
+Firstly, the original compressor may not be able to provide the required cooling capacity if it maintains the same rotational speed and volumetric efficiency. Based on the calculated volumetric flow rate, the compressor would likely need to be adjusted to have around 14.62% more displacement. It must also accommodate around 10.5% more power consumption. We can do this by increasing compressor displacement, lubrication and cooling, shaft/bearing load capacity, etc.  
+
+Next, the expansion valve will have a 33.65% higher mass flow rate while operating across a smaller pressure difference. Additionally, the thermodynamic properties of R-1234yf are different from R-134a as the vapor quality at the expansion valve outlet increases from 0.329 to 0.3959, which changes the behavior of the refrigerant during throttling. To counter this, we may need to resize the expansion valve or recalibrate it to maintain the desired flow rate and evaporator operating conditions, but the exact adjustments can't be determined without extra information.
+
+Finally, the condenser needs to handle around 2.27% more heat rejection, so we would need to see if it can still maintain the specified condensation temperature.
+
 ## Conclusion
 
+This evaluation tells us that maintaining cooling capacity and operating temperatures does not mean the same thing as identical refrigeration system performance. Instead, we need to think about the thermodynamic properties and individual system performance metrics. In the specified conditions, R-1234yf has a lower refrigeration effect and thus a lower COP than R-134a, which means that the system needs a 33.65% increase in refrigerant mass flow rate, a 14.62% increase in compressor displacement, and a 10.5% increase in compressor power. To accommodate these increases, we might need to modify the compressor, the expansion valve, and the condenser instead of simply switching out the refrigerant. Despite all of this, R-1234yf remains a viable candidate for AC refrigerant because we need to think about more than just COP. Although R-134a is more efficient, R-1234yf has it beat in terms of environmental impact & meeting regulatory standards, as well as safety, because R-1234yf is less flammable. 
+
+Also note that this analysis does not take all factors into account. Actual automotive systems don't have fixed saturation temps, constant compressor efficiency, or zero superheat and subcooling, so we would need to analyze this even more to figure out how it would perform under varying conditions. 
+
 ## References
+
+1. Cornell University, MAE 2210 Thermodynamics. *Automobile Air-Conditioning System: R-134a Baseline and Conversion to R-1234yf*. Fall 2026. Course assignment.
+
+2. Cornell University, MAE 2210 Thermodynamics. *R-1234yf Property Tables*. Fall 2026. Course-provided Excel workbook containing thermodynamic property data sourced from Chemours Opteon™ YF refrigerant tables.
+
+3. Cornell University, School of Mechanical and Aerospace Engineering. *Portfolio Instructions*. Fall 2026.
+
+4. U.S. Environmental Protection Agency. [Acceptable Refrigerants and Their Impacts](https://www.epa.gov/mvac/acceptable-refrigerants-and-their-impacts).
+
+## AI Assistance Disclosure
+
+OpenAI's [ChatGPT](https://chatgpt.com/) was used to assist with Markdown, LaTeX formatting, GitHub Pages configuration, and learning
