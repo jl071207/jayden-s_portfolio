@@ -271,6 +271,8 @@ From the sat-temp tables, the saturated vapor enthalpy at condenser pressure ($5
 
 ### B.6 — Thermodynamic State Summary
 
+<div class="wide-table" markdown="1">
+
 | State | Pressure (bar abs.) | Temperature (°C) | Phase | h (kJ/kg) | s (kJ/kg·K) | v (m³/kg) | Quality |
 |---|---:|---:|---|---:|---:|---:|---:|
 | 1 | 3.731 | 5 | Saturated vapor | 366.52 | 1.5987 | 0.048235 | 1 |
@@ -278,6 +280,8 @@ From the sat-temp tables, the saturated vapor enthalpy at condenser pressure ($5
 | 2 | 13.023 | >50 | Superheated vapor | 395.94 | — | — | — |
 | 3 | 13.023 | 50 | Saturated liquid | 269.85 | — | — | 0 |
 | 4 | 3.731 | 5 | Saturated mixture | 269.85 | — | — | 0.3959 |
+
+</div>
 
 ## Part C: System Performance
 

@@ -580,3 +580,28 @@ img.project-hero {
     gap: 1.5rem;
   }
 }
+
+/* Wide engineering tables */
+.wide-table {
+  width: min(960px, 92vw);
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+
+.wide-table table {
+  width: 100%;
+  min-width: 760px;
+  table-layout: auto;
+  font-size: 0.875rem;
+}
+
+.wide-table th,
+.wide-table td {
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: nowrap;
+  padding: 10px 12px;
+}
